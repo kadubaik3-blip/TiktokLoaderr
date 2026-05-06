@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TiktokLoader | DitzKrtzy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #3b82f6;
+            --accent: #6366f1;
+            --bg-gelap: #030712;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-gelap);
+            color: #f8fafc;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Latar Belakang Mesh Premium */
+        .latar-premium {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            background: radial-gradient(circle at 50% -20%, #1e1b4b 0%, transparent 50%),
+                        radial-gradient(circle at 0% 100%, #0f172a 0%, transparent 40%);
+        }
+
+        .latar-premium::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: url('https://grainy-gradients.vercel.app/noise.svg');
+            opacity: 0.1;
+            pointer-events: none;
+        }
+
+        /* Kartu Glassmorphism */
+        .kartu-kaca {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 2.5rem;
+            box-shadow: 0 40px 100px -20px rgba(0, 0, 0, 0.7);
+        }
+
+        /* Input & Tombol */
+        .input-premium {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .input-premium:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 30px rgba(59, 130, 246, 0.2);
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        .tombol-utama {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            box-shadow: 0 15px 30px -10px rgba(59, 130, 246, 0.5);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tombol-utama:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px -10px rgba(59, 130, 246, 0.7);
+        }
+
+        .tombol-utama::after {
+            content: "";
+            position: absolute;
+            top: -50%; left: -100%;
+            width: 50%; height: 200%;
+            background: linear-gradient(to right, transparent, rgba(255,255,255,0.2), transparent);
+            transform: rotate(45deg);
+            transition: 0.6s;
+        }
+
+        .tombol-utama:hover::after { left: 150%; }
+
+        /* Loading Animation */
+        .titik-loading span {
+            width: 8px; height: 8px;
+            background: #fff;
+            border-radius: 50%;
+            display: inline-block;
+            animation: pantul 0.6s infinite alternate;
+        }
+        .titik-loading span:nth-child(2) { animation-delay: 0.2s; }
+        .titik-loading span:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes pantul { to { transform: translateY(-8px); opacity: 0.3; } }
+        @keyframes muncul { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        .animasi-muncul { animation: muncul 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; }
+    </style>
+</head>
+<body class="flex flex-col">
+    <div class="latar-premium"></div>
+
+    <nav class="p-10 max-w-7xl mx-auto w-full flex justify-between items-center">
+        <div class="text-3xl font-extrabold tracking-tighter italic">
+            Tiktok<span class="text-blue-500 font-black">Loader</span>
+        </div>
+        <div class="hidden md:block px-4 py-2 bg-white/5 border border-white/10 rounded-full text-[10px] font-black tracking-widest text-blue-400">
+            PREMIUM V2.0
+        </div>
+    </nav>
+
+    <main class="flex-grow flex flex-col items-center justify-center px-6">
+        <div class="max-w-4xl w-full">
+            
+            <div class="text-center mb-12">
+                <h1 class="text-6xl md:text-8xl font-extrabold tracking-tight mb-6">
+                    Unduh <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-indigo-300">Tanpa Batas.</span>
+                </h1>
+                <p class="text-slate-400 text-lg md:text-xl font-medium max-w-xl mx-auto">
+                    Dapatkan video TikTok favoritmu tanpa watermark dengan kualitas HD secara instan.
+                </p>
+            </div>
+
+            <div class="kartu-kaca p-3 mb-16">
+                <div class="flex flex-col md:flex-row gap-3">
+                    <input 
+                        type="text" 
+                        id="urlTikTok"
+                        placeholder="Tempel link video TikTok di sini..." 
+                        class="input-premium flex-grow px-8 py-6 rounded-[2rem] text-lg focus:outline-none placeholder:text-slate-600"
+                    >
+                    <button 
+                        onclick="unduhSekarang()"
+                        class="tombol-utama px-12 py-6 rounded-[2rem] font-extrabold text-lg flex items-center justify-center gap-3"
+                    >
+                        <span id="teksTombol">UNDUH SEKARANG</span>
+                        <div id="loadingTombol" class="titik-loading hidden">
+                            <span></span><span></span><span></span>
+                        </div>
+                    </button>
+                </div>
+            </div>
+
+            <div id="kotakHasil" class="hidden animasi-muncul">
+                <div class="kartu-kaca overflow-hidden">
+                    <div class="flex flex-col lg:flex-row">
+                        <div class="lg:w-80 h-96 relative">
+                            <img id="gambarVideo" src="" class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-black/20 backdrop-blur-[1px]"></div>
+                        </div>
+                        <div class="flex-grow p-10 flex flex-col justify-between">
+                            <div>
+                                <span class="px-3 py-1 bg-blue-500/10 text-blue-400 text-[10px] font-black tracking-widest uppercase border border-blue-500/20 rounded-md mb-4 inline-block">Siap Diunduh</span>
+                                <h2 id="judulVideo" class="text-2xl font-bold text-white mb-8 italic line-clamp-3 leading-tight"></h2>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <a id="linkVideo" href="" target="_blank" class="flex items-center justify-center gap-3 bg-white text-black py-5 rounded-2xl font-black text-sm hover:bg-slate-200 transition-all">
+                                    VIDEO (MP4)
+                                </a>
+                                <a id="linkMusik" href="" target="_blank" class="flex items-center justify-center gap-3 bg-white/5 border border-white/10 text-white py-5 rounded-2xl font-black text-sm hover:bg-white/10 transition-all">
+                                    AUDIO (MP3)
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="py-16 text-center">
+        <div class="flex flex-col items-center gap-2">
+            <p class="text-slate-600 text-[10px] font-black tracking-[0.4em] uppercase">Private & Secure System</p>
+            <p class="text-slate-400 text-sm font-medium">
+                Dikembangkan oleh <span class="text-blue-500 font-bold hover:text-blue-400 cursor-pointer transition-all">DitzKrtzy</span>
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Info Developer
+        console.log("%c Developed by DitzKrtzy ", "color: #fff; background: #3b82f6; padding:5px; border-radius: 5px; font-weight: bold;");
+
+        async function unduhSekarang() {
+            const inputLink = document.getElementById('urlTikTok').value;
+            const teksTombol = document.getElementById('teksTombol');
+            const loadingTombol = document.getElementById('loadingTombol');
+            const kotakHasil = document.getElementById('kotakHasil');
+
+            if (!inputLink.trim()) {
+                alert("Masukkan link TikTok dulu bosku!");
+                return;
+            }
+
+            // UI Loading
+            teksTombol.classList.add('hidden');
+            loadingTombol.classList.remove('hidden');
+            kotakHasil.classList.add('hidden');
+
+            try {
+                const respon = await fetch(`https://www.tikwm.com/api/?url=${encodeURIComponent(inputLink)}`);
+                const hasil = await respon.json();
+
+                if (hasil.code === 0) {
+                    const data = hasil.data;
+                    document.getElementById('gambarVideo').src = data.cover;
+                    document.getElementById('judulVideo').innerText = data.title || "Video TikTok";
+                    document.getElementById('linkVideo').href = data.play;
+                    document.getElementById('linkMusik').href = data.music;
+
+                    kotakHasil.classList.remove('hidden');
+                    setTimeout(() => {
+                        kotakHasil.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }, 200);
+                } else {
+                    alert("Gagal menarik data. Link mungkin salah atau video diprivat.");
+                }
+            } catch (error) {
+                alert("Kesalahan server. Coba lagi nanti.");
+            } finally {
+                teksTombol.classList.remove('hidden');
+                loadingTombol.classList.add('hidden');
+            }
+        }
+
+        // Jalankan dengan Enter
+        document.getElementById('urlTikTok').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') unduhSekarang();
+        });
+    </script>
+</body>
+</html>
+  
